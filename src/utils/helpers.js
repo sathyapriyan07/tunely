@@ -11,8 +11,9 @@ export function resolveImage(imageObj, fallback = '/placeholder.jpg') {
 
 export function formatDuration(seconds) {
   if (!seconds) return '0:00'
-  const m = Math.floor(seconds / 60)
-  const s = seconds % 60
+  const total = Math.floor(Number(seconds))
+  const m = Math.floor(total / 60)
+  const s = total % 60
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 

@@ -66,7 +66,7 @@ export default function ManageSongs() {
   return (
     <div className="p-6 md:p-8">
       <AdminPageHeader title="Songs" onAdd={openAdd} />
-      <div className="bg-[#111] border border-[#1a1a1a] rounded-2xl overflow-hidden">
+      <div className="bg-[#161616] border border-white/[0.07] rounded-2xl overflow-hidden">
         <AdminTable columns={columns} data={data?.data || []} onEdit={openEdit} onDelete={handleDelete} loading={isLoading} />
       </div>
 
@@ -76,7 +76,7 @@ export default function ManageSongs() {
             <Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} required placeholder="Song title" />
           </FormField>
           <div className="grid grid-cols-2 gap-3">
-            <FormField label="Duration (seconds)">
+            <FormField label="Duration (secs)">
               <Input type="number" value={form.duration} onChange={e => setForm(f => ({ ...f, duration: e.target.value }))} placeholder="240" />
             </FormField>
             <FormField label="Release Date">
@@ -93,8 +93,8 @@ export default function ManageSongs() {
           {/* Artists */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs text-[#a0a0a0]">Artists</label>
-              <button type="button" onClick={() => setArtists(a => [...a, { artist_id: '', role: 'primary' }])} className="text-xs text-[#6366f1] hover:underline flex items-center gap-1">
+              <label className="text-xs font-medium text-[#8e8e93]">Artists</label>
+              <button type="button" onClick={() => setArtists(a => [...a, { artist_id: '', role: 'primary' }])} className="text-xs text-[#fa2d55] hover:underline flex items-center gap-1">
                 <Plus size={12} />Add
               </button>
             </div>
@@ -110,7 +110,7 @@ export default function ManageSongs() {
                   <option value="producer">Producer</option>
                 </Select>
                 {artists.length > 1 && (
-                  <button type="button" onClick={() => setArtists(arr => arr.filter((_, j) => j !== i))} className="p-2 text-[#a0a0a0] hover:text-red-400">
+                  <button type="button" onClick={() => setArtists(arr => arr.filter((_, j) => j !== i))} className="p-2 rounded-xl hover:bg-red-500/12 text-[#8e8e93] hover:text-red-400 transition-colors">
                     <X size={14} />
                   </button>
                 )}
@@ -121,8 +121,8 @@ export default function ManageSongs() {
           {/* Streaming Links */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs text-[#a0a0a0]">Streaming Links</label>
-              <button type="button" onClick={() => setLinks(l => [...l, { platform_id: '', url: '' }])} className="text-xs text-[#6366f1] hover:underline flex items-center gap-1">
+              <label className="text-xs font-medium text-[#8e8e93]">Streaming Links</label>
+              <button type="button" onClick={() => setLinks(l => [...l, { platform_id: '', url: '' }])} className="text-xs text-[#fa2d55] hover:underline flex items-center gap-1">
                 <Plus size={12} />Add
               </button>
             </div>
@@ -134,7 +134,7 @@ export default function ManageSongs() {
                 </Select>
                 <Input value={l.url} onChange={e => setLinks(arr => arr.map((x, j) => j === i ? { ...x, url: e.target.value } : x))} placeholder="https://..." className="flex-1" />
                 {links.length > 1 && (
-                  <button type="button" onClick={() => setLinks(arr => arr.filter((_, j) => j !== i))} className="p-2 text-[#a0a0a0] hover:text-red-400">
+                  <button type="button" onClick={() => setLinks(arr => arr.filter((_, j) => j !== i))} className="p-2 rounded-xl hover:bg-red-500/12 text-[#8e8e93] hover:text-red-400 transition-colors">
                     <X size={14} />
                   </button>
                 )}

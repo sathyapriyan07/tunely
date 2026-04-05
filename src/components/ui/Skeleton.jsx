@@ -1,10 +1,10 @@
 export function SkeletonCard() {
   return (
-    <div className="w-44 flex-shrink-0">
-      <div className="skeleton w-44 h-44 rounded-xl" />
-      <div className="mt-2 space-y-1.5">
-        <div className="skeleton h-3.5 w-32 rounded" />
-        <div className="skeleton h-3 w-20 rounded" />
+    <div className="w-40 flex-shrink-0">
+      <div className="skeleton w-40 h-40 rounded-2xl" />
+      <div className="mt-2.5 space-y-1.5 px-0.5">
+        <div className="skeleton h-3 w-28 rounded-full" />
+        <div className="skeleton h-2.5 w-20 rounded-full" />
       </div>
     </div>
   )
@@ -13,8 +13,8 @@ export function SkeletonCard() {
 export function SkeletonRow() {
   return (
     <section className="mb-10">
-      <div className="skeleton h-6 w-40 rounded mb-4 mx-4 md:mx-8" />
-      <div className="flex gap-4 px-4 md:px-8 overflow-hidden">
+      <div className="skeleton h-5 w-36 rounded-full mb-4 mx-6 md:mx-10" />
+      <div className="flex gap-4 px-6 md:px-10 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
       </div>
     </section>
@@ -23,18 +23,19 @@ export function SkeletonRow() {
 
 export function SkeletonDetail() {
   return (
-    <div className="p-4 md:p-8 space-y-6">
-      <div className="flex gap-6">
-        <div className="skeleton w-48 h-48 rounded-xl flex-shrink-0" />
-        <div className="flex-1 space-y-3 pt-4">
-          <div className="skeleton h-8 w-64 rounded" />
-          <div className="skeleton h-4 w-40 rounded" />
-          <div className="skeleton h-4 w-32 rounded" />
+    <div className="p-6 md:p-10 space-y-8">
+      <div className="flex gap-6 items-end">
+        <div className="skeleton w-44 h-44 rounded-2xl flex-shrink-0" />
+        <div className="flex-1 space-y-3 pb-2">
+          <div className="skeleton h-3 w-16 rounded-full" />
+          <div className="skeleton h-8 w-56 rounded-xl" />
+          <div className="skeleton h-3.5 w-36 rounded-full" />
+          <div className="skeleton h-3 w-28 rounded-full" />
         </div>
       </div>
-      <div className="space-y-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="skeleton h-14 rounded-lg" />
+      <div className="space-y-2">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="skeleton h-14 rounded-xl" />
         ))}
       </div>
     </div>

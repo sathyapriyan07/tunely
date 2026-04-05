@@ -3,9 +3,9 @@ import Navbar from '../components/Navbar'
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen bg-[#0f0f0f] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[#0a0a0a] text-[#f2f2f7]">
       <Navbar />
-      <main className="max-w-screen-xl mx-auto pb-16">
+      <main className="max-w-screen-xl mx-auto pb-24 md:pb-12">
         <Outlet />
       </main>
     </div>

@@ -43,7 +43,7 @@ export default function ManageArtists() {
   return (
     <div className="p-6 md:p-8">
       <AdminPageHeader title="Artists" onAdd={openAdd} />
-      <div className="bg-[#111] border border-[#1a1a1a] rounded-2xl overflow-hidden">
+      <div className="bg-[#161616] border border-white/[0.07] rounded-2xl overflow-hidden">
         <AdminTable columns={columns} data={data?.data || []} onEdit={openEdit} onDelete={handleDelete} loading={isLoading} />
       </div>
 

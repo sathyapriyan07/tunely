@@ -88,14 +88,14 @@ export default function ManageSections() {
 
   const columns = [
     { key: 'title', label: 'Title' },
-    { key: 'type', label: 'Type', render: r => <span className="capitalize text-[#a0a0a0]">{r.type}</span> },
+    { key: 'type', label: 'Type', render: r => <span className="capitalize text-[#8e8e93]">{r.type}</span> },
     { key: 'is_active', label: 'Status', render: r => (
       <span className={`text-xs px-2 py-0.5 rounded-full ${r.is_active ? 'bg-green-500/20 text-green-400' : 'bg-[#1a1a1a] text-[#555]'}`}>
         {r.is_active ? 'Active' : 'Hidden'}
       </span>
     )},
     { key: 'items', label: 'Items', render: r => (
-      <button onClick={(e) => { e.stopPropagation(); openItems(r) }} className="text-xs text-[#6366f1] hover:underline">
+      <button onClick={(e) => { e.stopPropagation(); openItems(r) }} className="text-xs text-[#fa2d55] hover:underline font-medium">
         {r.section_items?.length || 0} items
       </button>
     )},
@@ -106,7 +106,7 @@ export default function ManageSections() {
   return (
     <div className="p-6 md:p-8">
       <AdminPageHeader title="Homepage Sections" onAdd={openAdd} />
-      <div className="bg-[#111] border border-[#1a1a1a] rounded-2xl overflow-hidden">
+      <div className="bg-[#161616] border border-white/[0.07] rounded-2xl overflow-hidden">
         <AdminTable columns={columns} data={sections} onEdit={openEdit} onDelete={handleDelete} loading={isLoading} />
       </div>
 
@@ -125,7 +125,7 @@ export default function ManageSections() {
           </FormField>
           <FormField label="Visibility">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={form.is_active} onChange={e => setForm(f => ({ ...f, is_active: e.target.checked }))} className="w-4 h-4 accent-[#6366f1]" />
+              <input type="checkbox" checked={form.is_active} onChange={e => setForm(f => ({ ...f, is_active: e.target.checked }))} className="w-4 h-4 accent-[#fa2d55]" />
               <span className="text-sm text-[#f5f5f5]">Show on homepage</span>
             </label>
           </FormField>
@@ -137,20 +137,20 @@ export default function ManageSections() {
       <AdminModal title="Manage Section Items" open={itemsModal} onClose={() => setItemsModal(false)}>
         <div className="space-y-4">
           <div>
-            <label className="text-xs text-[#a0a0a0] mb-2 block capitalize">Add {editingSectionType}</label>
-            <div className="max-h-40 overflow-y-auto space-y-1 bg-[#1a1a1a] rounded-xl p-2">
+            <label className="text-xs font-medium text-[#8e8e93] mb-2 block capitalize">Add {editingSectionType}</label>
+            <div className="max-h-40 overflow-y-auto space-y-0.5 bg-white/4 rounded-xl p-2">
               {getPool().filter(i => !sectionItems.find(si => si.id === i.id)).map(item => (
                 <button key={item.id} type="button" onClick={() => addItem(item)}
-                  className="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-[#2a2a2a] text-left transition-colors">
-                  <Plus size={12} className="text-[#6366f1] flex-shrink-0" />
-                  <span className="text-sm text-[#f5f5f5] truncate">{item.title || item.name}</span>
+                  className="flex items-center gap-2 w-full px-3 py-2 rounded-lg hover:bg-white/8 text-left transition-colors">
+                  <Plus size={12} className="text-[#fa2d55] flex-shrink-0" />
+                  <span className="text-sm text-[#f2f2f7] truncate">{item.title || item.name}</span>
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <label className="text-xs text-[#a0a0a0] mb-2 block">Order (drag to reorder)</label>
+            <label className="text-xs font-medium text-[#8e8e93] mb-2 block">Order (drag to reorder)</label>
             <DragDropContext onDragEnd={handleDragEnd}>
               <Droppable droppableId="section-items">
                 {(provided) => (
@@ -158,10 +158,10 @@ export default function ManageSections() {
                     {sectionItems.map((item, i) => (
                       <Draggable key={item.id} draggableId={item.id} index={i}>
                         {(provided) => (
-                          <div ref={provided.innerRef} {...provided.draggableProps} className="flex items-center gap-2 p-2 bg-[#1a1a1a] rounded-lg">
-                            <span {...provided.dragHandleProps} className="text-[#555] cursor-grab"><GripVertical size={14} /></span>
-                            <span className="text-sm text-[#f5f5f5] flex-1 truncate">{getLabel(item.id)}</span>
-                            <button type="button" onClick={() => removeItem(item.id)} className="text-[#a0a0a0] hover:text-red-400">
+                          <div ref={provided.innerRef} {...provided.draggableProps} className="flex items-center gap-2 px-3 py-2 bg-white/4 rounded-xl">
+                            <span {...provided.dragHandleProps} className="text-[#48484a] cursor-grab"><GripVertical size={14} /></span>
+                            <span className="text-sm text-[#f2f2f7] flex-1 truncate">{getLabel(item.id)}</span>
+                            <button type="button" onClick={() => removeItem(item.id)} className="text-[#8e8e93] hover:text-red-400 transition-colors">
                               <X size={14} />
                             </button>
                           </div>
@@ -175,7 +175,7 @@ export default function ManageSections() {
             </DragDropContext>
           </div>
 
-          <button onClick={saveItems} className="w-full bg-[#6366f1] hover:bg-[#4f46e5] text-white py-2.5 rounded-xl text-sm font-semibold transition-colors">
+          <button onClick={saveItems} className="w-full bg-[#fa2d55] hover:bg-[#e0193f] text-white py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 shadow-md shadow-[#fa2d55]/15">
             Save Items
           </button>
         </div>

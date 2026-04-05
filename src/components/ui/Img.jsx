@@ -10,7 +10,7 @@ export default function Img({ src, imageObj, alt = '', className = '', rounded =
   const resolvedSrc = imageObj ? resolveImage(imageObj) : src
 
   return (
-    <div className={`relative overflow-hidden bg-[#1a1a1a] ${rounded ? 'rounded-full' : 'rounded-lg'} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#1e1e1e] ${rounded ? 'rounded-full' : 'rounded-lg'} ${className}`}>
       {!loaded && <div className="skeleton absolute inset-0" />}
       <img
         src={error ? FALLBACK : (resolvedSrc || FALLBACK)}

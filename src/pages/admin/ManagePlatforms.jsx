@@ -40,8 +40,8 @@ export default function ManagePlatforms() {
     )},
     { key: 'color', label: 'Color', render: r => (
       <div className="flex items-center gap-2">
-        <div className="w-4 h-4 rounded-full border border-[#333]" style={{ backgroundColor: r.color }} />
-        <span className="text-[#a0a0a0] text-xs">{r.color}</span>
+        <div className="w-4 h-4 rounded-full border border-white/10" style={{ backgroundColor: r.color }} />
+        <span className="text-[#8e8e93] text-xs">{r.color}</span>
       </div>
     )},
   ]
@@ -51,7 +51,7 @@ export default function ManagePlatforms() {
   return (
     <div className="p-6 md:p-8">
       <AdminPageHeader title="Platforms" onAdd={openAdd} />
-      <div className="bg-[#111] border border-[#1a1a1a] rounded-2xl overflow-hidden">
+      <div className="bg-[#161616] border border-white/[0.07] rounded-2xl overflow-hidden">
         <AdminTable columns={columns} data={platforms} onEdit={openEdit} onDelete={handleDelete} loading={isLoading} />
       </div>
 
